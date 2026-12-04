@@ -15,5 +15,8 @@
   "branch": "develop",
   "images": {
     "groups-api-v6": "groups-api-v6"
+  },
+  "imageUsers": {
+    "groups-api-v6": "app"
   }
 }

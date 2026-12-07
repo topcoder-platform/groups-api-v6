@@ -18,5 +18,10 @@
   },
   "imageUsers": {
     "groups-api-v6": "app"
+  },
+  "devJwtParameters": {
+    "groups-api-v6": [
+      "/config/common/global-appvar/JWT_ISSUER_POLICIES"
+    ]
   }
 }

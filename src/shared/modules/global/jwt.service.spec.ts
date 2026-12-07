@@ -310,7 +310,7 @@ describe('JwtService validation', () => {
     expect(signingKeySpy).not.toHaveBeenCalled();
   });
 
-  it('accepts a legacy HS256 admin token without kid or audience', async () => {
+  it('rejects implicit trust for a legacy HS256 admin token without kid or audience', async () => {
     const token = sign(
       {
         emailVerified: true,
@@ -326,13 +326,8 @@ describe('JwtService validation', () => {
       },
     );
 
-    await expect(service.validateToken(token)).resolves.toEqual(
-      expect.objectContaining({
-        roles: [UserRole.Admin],
-        userId: '12345',
-        handle: 'admin-user',
-        isMachine: false,
-      }),
+    await expect(service.validateToken(token)).rejects.toBeInstanceOf(
+      UnauthorizedException,
     );
   });
 
@@ -402,7 +397,7 @@ describe('JwtService validation', () => {
     );
   });
 
-  it('accepts an HS256 admin token with a non-M2M audience', async () => {
+  it('rejects implicit trust for an HS256 admin token with a non-M2M audience', async () => {
     const token = sign(
       {
         emailVerified: true,
@@ -420,12 +415,8 @@ describe('JwtService validation', () => {
       },
     );
 
-    await expect(service.validateToken(token)).resolves.toEqual(
-      expect.objectContaining({
-        roles: [UserRole.Admin],
-        userId: '12345',
-        isMachine: false,
-      }),
+    await expect(service.validateToken(token)).rejects.toBeInstanceOf(
+      UnauthorizedException,
     );
   });
 

@@ -1,5 +1,11 @@
 # groups-api-v6 — Data flow and classification
 
+## Personally identifiable information (PII)
+
+**Identity and membership.** For a membership whose subject is a person, `memberId` links that person to a group and its roles. The User table also stores a `universalUID`, and creator or updater fields can identify the person who changed the relationship. Subgroup membership uses a group as the subject. [schema.prisma](../prisma/schema.prisma) · [groupMembership.service.ts](../src/api/group-membership/groupMembership.service.ts)
+
+**Handling.** Treat identifiable rosters, role assignments, membership changes and their exports as restricted PII. A group report can reveal a person’s affiliation even when it contains only platform IDs.
+
 ## Data in motion
 
 Resolve a group or subgroup and apply the route's caller policy. Membership operations bind a user or subgroup to the identified group. Downstream consumers use group relationships to determine eligibility. After a change, verify the direct membership and the effective hierarchy independently.
